@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "source.env",
+  "name": "Dotenv",
+  "fileTypes": ["env"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#export-line" },
+    { "include": "#variable-line" }
+  ],
+  "repository": {
+    "comment": {
+      "match": "^\\s*(#.*)$",
+      "captures": {
+        "1": { "name": "comment.line.number-sign.env" }
+      }
+    },
+    "export-line": {
+      "match": "^\\s*(export)\\s+([A-Za-z_][A-Za-z0-9_.]*)(\\s*=\\s*)(.*)",
+      "captures": {
+        "1": { "name": "keyword.other.export.env" },
+        "2": { "name": "variable.other.env.key.env" },
+        "3": { "name": "keyword.operator.assignment.env" },
+        "4": { "name": "string.unquoted.value.env", "patterns": [{ "include": "#value-internals" }] }
+      }
+    },
+    "variable-line": {
+      "match": "^\\s*([A-Za-z_][A-Za-z0-9_.]*)(\\s*=\\s*)(.*)",
+      "captures": {
+        "1": { "name": "variable.other.env.key.env" },
+        "2": { "name": "keyword.operator.assignment.env" },
+        "3": { "name": "string.unquoted.value.env", "patterns": [{ "include": "#value-internals" }] }
+      }
+    },
+    "value-internals": {
+      "patterns": [
+        { "include": "#double-quoted-string" },
+        { "include": "#single-quoted-string" },
+        { "include": "#backtick-string" },
+        { "include": "#interpolation" },
+        { "include": "#boolean" },
+        { "include": "#number" },
+        { "include": "#inline-comment" }
+      ]
+    },
+    "double-quoted-string": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.env",
+      "patterns": [
+        {
+          "match": "\\\\[nrtfb\\\\\"$]",
+          "name": "constant.character.escape.env"
+        },
+        { "include": "#interpolation" }
+      ]
+    },
+    "single-quoted-string": {
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.env"
+    },
+    "backtick-string": {
+      "begin": "`",
+      "end": "`",
+      "name": "string.quoted.backtick.env",
+      "patterns": [
+        { "include": "#interpolation" }
+      ]
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "match": "\\$\\{([A-Za-z_][A-Za-z0-9_]*)\\}",
+          "name": "variable.other.interpolated.env",
+          "captures": {
+            "1": { "name": "variable.other.env.key.env" }
+          }
+        },
+        {
+          "match": "\\$([A-Za-z_][A-Za-z0-9_]*)",
+          "name": "variable.other.interpolated.env",
+          "captures": {
+            "1": { "name": "variable.other.env.key.env" }
+          }
+        }
+      ]
+    },
+    "boolean": {
+      "match": "\\b(true|false|TRUE|FALSE|True|False|yes|no|YES|NO)\\b",
+      "name": "constant.language.boolean.env"
+    },
+    "number": {
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b",
+      "name": "constant.numeric.env"
+    },
+    "inline-comment": {
+      "match": "\\s+(#.*)$",
+      "captures": {
+        "1": { "name": "comment.line.number-sign.env" }
+      }
+    }
+  }
+}

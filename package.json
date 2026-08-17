@@ -1,0 +1,202 @@
+{
+  "name": "dotenv-manager-plugin",
+  "displayName": "DotEnvLens",
+  "description": "Manage .env files locally — table view, automatic version history, linting, privacy mode, and more.",
+  "version": "0.0.1",
+  "repository": "https://github.com/AnmolKamat/.env-manager",
+  "publisher": "anmolkamath",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    "environment",
+    "variables",
+    "secrets"
+  ],
+  "activationEvents": [
+    "onLanguage:dotenv",
+    "workspaceContains:**/.env",
+    "workspaceContains:**/.env.*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "dotenv",
+        "aliases": [
+          "Dotenv",
+          "env",
+          ".env"
+        ],
+        "extensions": [
+          ".env"
+        ],
+        "filenames": [
+          ".env",
+          ".env.local",
+          ".env.development",
+          ".env.production",
+          ".env.staging",
+          ".env.test",
+          ".env.example"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dotenv",
+        "scopeName": "source.env",
+        "path": "./syntaxes/dotenv.tmLanguage.json"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "env-manager.history",
+          "name": "Env Version History",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "env-manager.openTableView",
+        "title": "Env Manager: Open Table View",
+        "icon": "$(table)"
+      },
+      {
+        "command": "env-manager.generateExample",
+        "title": "Env Manager: Generate .env.example",
+        "icon": "$(file-add)"
+      },
+      {
+        "command": "env-manager.prettify",
+        "title": "Env Manager: Prettify .env",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "env-manager.viewHistory",
+        "title": "Env Manager: View Version History",
+        "icon": "$(history)"
+      },
+      {
+        "command": "env-manager.exportEnv",
+        "title": "Env Manager: Export .env",
+        "icon": "$(export)"
+      },
+      {
+        "command": "env-manager.importEnv",
+        "title": "Env Manager: Import .env",
+        "icon": "$(import)"
+      },
+      {
+        "command": "env-manager.checkGitignore",
+        "title": "Env Manager: Check .gitignore Status",
+        "icon": "$(shield)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "env-manager.openTableView",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "env-manager.openTableView",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/",
+          "group": "env-manager@1"
+        },
+        {
+          "command": "env-manager.prettify",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/",
+          "group": "env-manager@2"
+        },
+        {
+          "command": "env-manager.generateExample",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/",
+          "group": "env-manager@3"
+        },
+        {
+          "command": "env-manager.viewHistory",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/",
+          "group": "env-manager@4"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "env-manager.openTableView",
+          "when": "resourceFilename =~ /^\\.env(\\..+)?$/",
+          "group": "env-manager"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Env Manager",
+      "properties": {
+        "envManager.autoSnapshot": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically save a version snapshot when a .env file is saved."
+        },
+        "envManager.maxVersions": {
+          "type": "number",
+          "default": 50,
+          "minimum": 5,
+          "maximum": 500,
+          "description": "Maximum number of auto-saved version snapshots to keep per .env file."
+        },
+        "envManager.privacyModeDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start the table view with privacy mode enabled by default."
+        },
+        "envManager.warnIfNotGitignored": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a warning popup when an active .env file is not covered by .gitignore."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
