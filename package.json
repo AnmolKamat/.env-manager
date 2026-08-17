@@ -2,9 +2,10 @@
   "name": "dotenv-manager-plugin",
   "displayName": "DotEnvLens",
   "description": "Manage .env files locally — table view, automatic version history, linting, privacy mode, and more.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "repository": "https://github.com/AnmolKamat/.env-manager",
   "publisher": "anmolkamath",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.125.0"
   },
